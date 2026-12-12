@@ -1,0 +1,4 @@
+/target/
+/c/test_all
+/c/bench_all
+*.o

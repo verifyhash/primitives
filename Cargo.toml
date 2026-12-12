@@ -1,0 +1,48 @@
+[package]
+name = "verifyhash-primitives"
+version = "1.0.0"
+edition = "2021"
+license = "MIT"
+authors = ["VerifyHash <hello@verifyhash.com>"]
+description = "Zero-dependency #![no_std] drop-in cryptographic and mathematical primitives (Rust + single-header C99)"
+repository = "https://github.com/verifyhash/primitives"
+homepage = "https://verifyhash.com"
+keywords = ["cryptography", "no-std", "bitslice", "addition-chain", "constant-time"]
+categories = ["cryptography", "no-std", "algorithms", "mathematics"]
+
+[features]
+default = ["all"]
+all = ["addchain", "linear", "sbox", "gf2m", "fp"]
+
+addchain = ["p256", "p384", "secp256k1", "ed25519", "ed448", "bls12-381", "bn254"]
+linear = ["aria", "anubis-clefia"]
+sbox = ["aes-sbox", "sm4", "camellia", "clefia", "aria", "present", "gift"]
+gf2m = ["gf256", "gf16", "mceliece"]
+fp = ["fp64-i2f", "fp32-add", "fp32-sqrt"]
+
+# Individual drop-in features
+p256 = []
+p384 = []
+secp256k1 = []
+ed25519 = []
+ed448 = []
+bls12-381 = []
+bn254 = []
+aria = []
+anubis-clefia = []
+aes-sbox = []
+sm4 = []
+camellia = []
+clefia = []
+present = []
+gift = []
+gf256 = []
+gf16 = []
+mceliece = []
+fp64-i2f = []
+fp32-add = []
+fp32-sqrt = []
+
+[profile.release]
+opt-level = 3
+lto = "thin"

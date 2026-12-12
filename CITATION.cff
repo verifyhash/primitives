@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use these primitives in software or research, please cite VerifyHash."
+title: "VerifyHash Primitives: Drop-In Rust (#![no_std]) and Single-Header C99 Cryptographic Primitives"
+version: 1.0.0
+date-released: 2026-12-13
+license: MIT
+repository-code: "https://github.com/verifyhash/primitives"
+url: "https://verifyhash.com"
+authors:
+  - name: "VerifyHash"
+    email: "hello@verifyhash.com"
