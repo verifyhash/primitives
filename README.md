@@ -2,7 +2,7 @@
 
 **Zero-dependency `#![no_std]` Rust + single-header C99 drop-in cryptographic and mathematical primitives.**
 
-Every primitive in this repository lives in its own small, self-contained file — **28 standalone Rust modules** (`src/`) and **28 matching single-header C99 files** (`c/`). Copy the single `.rs` or `.h` file you need directly into your codebase, or enable one Cargo feature flag (`default-features = false, features = ["p256"]`).
+Every primitive in this repository lives in its own small, self-contained file — **28 standalone Rust modules** (`rust/src/`) and **28 matching single-header C99 files** (`c/`). Copy the single `.rs` or `.h` file you need directly into your codebase, or enable one Cargo feature flag (`default-features = false, features = ["p256"]`).
 
 - **Zero runtime dependencies** (`#![no_std]`, `#![forbid(unsafe_code)]` in Rust; pure C99 requiring only `<stdint.h>`).
 - **Constant-time by construction:** fixed straight-line addition chains and zero-table 64-way bitsliced circuits (no secret-dependent branches or lookup tables).
@@ -45,13 +45,13 @@ use verifyhash_primitives::linear::aria_diffusion::aria_diffusion_in_place;
 use verifyhash_primitives::sbox::aes_sbox_sel::aes_sbox_sel_bitslice64;
 ```
 
-Or simply copy any single file under `src/` directly into your own Rust module.
+Or simply copy any single file under `rust/src/` directly into your own Rust module.
 
 ---
 
 ## Included Primitives (28 Standalone Modules)
 
-### 1. Constant-Time Addition Chains (`src/addchain/` & `c/vh_*_inv.h`, `vh_*_sqrt.h`)
+### 1. Constant-Time Addition Chains (`rust/src/addchain/` & `c/vh_*_inv.h`, `vh_*_sqrt.h`)
 
 Generic over any field representation (`FieldOps` trait in Rust; `VH_DEFINE_*` macro in C99).
 
@@ -69,7 +69,7 @@ Generic over any field representation (`FieldOps` trait in Rust; `VH_DEFINE_*` m
 | `bls12_381_fr_sqrt` | BLS12-381 $\mathbb{F}_r$ | $(r - 1)/2^{33}$ | `220 S + 35 M = 255` | `bls12-381` | `c/vh_bls12_381_fr_sqrt.h` | `10.5281/zenodo.25039706` |
 | `bn254_fp_sqrt` | BN254 / `alt_bn128` $\mathbb{F}_p$ | $(p + 1)/4$ | `250 S + 41 M = 291` | `bn254` | `c/vh_bn254_fp_sqrt.h` | `10.5281/zenodo.25039920` |
 
-### 2. Low-XOR Linear Diffusion & MDS Layers (`src/linear/` & `c/vh_*`)
+### 2. Low-XOR Linear Diffusion & MDS Layers (`rust/src/linear/` & `c/vh_*`)
 
 | Module | Primitive | Cost | Rust Feature | C99 Header | DOI |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -77,7 +77,7 @@ Generic over any field representation (`FieldOps` trait in Rust; `VH_DEFINE_*` m
 | `anubis_clefia_m0` | Anubis / CLEFIA $M_0$ 32-bit MDS | `91` XORs, depth `6` | `anubis-clefia` | `c/vh_anubis_clefia_m0.h` | `10.5281/zenodo.25088654` |
 | `clefia_m1` | CLEFIA $M_1$ 32-bit MDS | `101` XORs, depth `7` | `anubis-clefia` | `c/vh_clefia_m1.h` | `10.5281/zenodo.25088654` |
 
-### 3. Zero-Table 64-Way Constant-Time S-Boxes (`src/sbox/` & `c/vh_*`)
+### 3. Zero-Table 64-Way Constant-Time S-Boxes (`rust/src/sbox/` & `c/vh_*`)
 
 Each module provides both a 64-way parallel `*_bitslice64` function and a single-value scalar wrapper.
 
@@ -91,7 +91,7 @@ Each module provides both a 64-way parallel `*_bitslice64` function and a single
 | `present_sbox` | PRESENT fwd + inv 4-bit S-box | `14` / `4` each | `7` / `2` (`6` / `2` inv) | `present` | `c/vh_present_sbox.h` | `10.5281/zenodo.25115460` |
 | `gift_sbox` | GIFT fwd + inv 4-bit S-box | `14` / `5` fwd · `11` / `4` inv | `4` / `2` fwd · `6` / `3` inv | `gift` | `c/vh_gift_sbox.h` | `10.5281/zenodo.25119171` |
 
-### 4. Zero-Table 64-Way Binary Field Arithmetic (`src/gf2m/` & `c/vh_*`)
+### 4. Zero-Table 64-Way Binary Field Arithmetic (`rust/src/gf2m/` & `c/vh_*`)
 
 | Module | Field & Polynomial | Gates / ANDs | AD | Rust Feature | C99 Header | DOI |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -100,7 +100,7 @@ Each module provides both a 64-way parallel `*_bitslice64` function and a single
 | `mceliece_gf12` | Classic McEliece $\mathbb{F}_{2^{12}} / (x^{12}+x^3+1)$ mul & inv | `277` / `42` mul · `267` / `66` inv | `1` · `5` | `mceliece` | `c/vh_mceliece_gf12.h` | `10.5281/zenodo.25122977` |
 | `mceliece_gf13` | Classic McEliece $\mathbb{F}_{2^{13}} / (x^{13}+x^4+x^3+x+1)$ inv | `1,362` / `189` | `4` | `mceliece` | `c/vh_mceliece_gf13.h` | `10.5281/zenodo.25122977` |
 
-### 5. Constant-Time 64-Way IEEE-754 Primitives (`src/fp/` & `c/vh_*`)
+### 5. Constant-Time 64-Way IEEE-754 Primitives (`rust/src/fp/` & `c/vh_*`)
 
 Data-oblivious, branch-free IEEE-754 (`roundTiesToEven`) operations for oblivious compute, masked execution, and bitsliced evaluation.
 
@@ -138,8 +138,8 @@ Measured single-threaded on `Intel Core i7-14650HX` (`x86_64`, `rustc 1.93.1 --r
 
 ### Rust
 ```bash
-cargo test --all-features
-cargo run --release --example bench
+cargo test --manifest-path rust/Cargo.toml --all-features
+cargo run --manifest-path rust/Cargo.toml --release --example bench
 ```
 
 ### C99 (`-Wall -Wextra -Werror`)

@@ -1,4 +1,6 @@
 /target/
+/rust/target/
+/rust/Cargo.lock
 /c/test_all
 /c/bench_all
 *.o
