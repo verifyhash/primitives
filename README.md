@@ -150,6 +150,17 @@ make -C c bench
 
 ---
 
+## Cryptographic Integrity & Bitcoin Mainnet Timestamp
+
+Every file in this repository is covered by `SHA256SUMS` and independently timestamped on the **Bitcoin mainnet** via OpenTimestamps (`SHA256SUMS.ots`):
+
+```bash
+sha256sum -c SHA256SUMS
+ots verify SHA256SUMS.ots
+```
+
+---
+
 ## Related VerifyHash Repositories
 
 - **[verifyhash/circuits](https://github.com/verifyhash/circuits)** — Full catalog of 847 SHA-256-verified Boolean circuits across 59 releases with Bristol Fashion (`.txt`), ABY (`.aby`), Verilog-2001 (`.v`), C99, and Rust exporters.
